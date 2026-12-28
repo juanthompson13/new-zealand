@@ -78,6 +78,8 @@ figcaption{font-size:12px;line-height:16px;letter-spacing:.32px;color:var(--help
 .day li{margin:4px 0}
 .tn{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;line-height:20px;letter-spacing:.16px}
 .tn span{color:var(--mut)}
+.tn a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.tn a:hover{color:var(--red)}
 .chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px 4px 8px;background:#fff1f1;color:#a2191f;font-size:12px;line-height:16px;letter-spacing:.32px;font-weight:600;border-radius:12px}
 .chip svg{width:16px;height:16px;fill:currentColor;flex:none}
 .hl{border-left:3px solid var(--red);padding:8px 12px;margin-top:12px;font-size:14px;line-height:20px;font-weight:600;background:#f4f4f4}
@@ -179,15 +181,6 @@ figcaption{font-size:12px;line-height:16px;letter-spacing:.32px;color:var(--help
 </div>
 
 <section class="after">
-<h2>Open questions</h2>
-<ul>
-<li>Jan 24: where do we drop off the old cars? Still TBD.</li>
-<li>Jan 24: Trekker Adventures doesn't publish its Queenstown address, so the pickup pin sits on Queenstown until the booking confirms it.</li>
-<li>White Horse Hill was booked for the old dates, starting Jan 26. The new plan has us there Jan 27 and 28.</li>
-<li>Earnslaw Burn trailhead and camp pins are approximate, as are Kidds Bush and Temple. Kepler is drawn to Luxmore Hut.</li>
-<li>Routeburn timing on the map: bags arrive at The Divide about 4 hours after the drop-off, and we arrive about 12 hours after starting (Notion says 9 to 10 hours of hiking).</li>
-<li>Still to book: rental car and the luggage transfer (Greg).</li>
-</ul>
 <p class="m">Built from the group's Notion plan and Google Maps route, Dec 9, 2026, updated Dec 28. Coastlines from Natural Earth.</p>
 </section>
 
@@ -253,9 +246,9 @@ const D=[
 {d:19,w:"Tue",c:1,t:"Ben Lomond",legs:["QT-BL"],p:["Summit hike straight from town, 6 to 8 hours."],at:"QT",night:"Queenstown Airbnb",st:"booked"},
 {d:20,w:"Wed",c:1,t:"Free day",legs:[],p:["Free day in Queenstown.","Pick up the rental van."],at:"QT",night:"Queenstown Airbnb",st:"booked"},
 {d:21,w:"Thu",c:1,t:"Routeburn Track",legs:["QT-GLEN","GLEN-RB","RB-DIV","DIV-TA"],extra:["BAG"],T:{"QT-GLEN":[0,.6],"GLEN-RB":[.6,1],"RB-DIV":[1,13],"BAG":[1,5],"DIV-TA":[13,14.25]},hrs:14.25,long:1,rb:1,
- p:["Drive an hour to the Routeburn Shelter via Glenorchy and start walking.","We hike the whole track, 20.5 miles, to The Divide.","A driver takes the van and all our bags the long way round by road, about 4 hours, and leaves it at The Divide.","We get there roughly 12 hours later and drive ourselves about 1¼ hours to Te Anau."],at:"TA",night:"Te Anau Airbnb",st:"booked",g:"Check-in is after 3 PM. Start time is my estimate."},
-{d:22,w:"Fri",c:2,t:"Milford Sound",legs:["TA-MS","MS-TA"],p:["About 2 hours each way, with lots of stops.","2 hour cruise."],at:"TA",night:"Te Anau Airbnb",st:"booked"},
-{d:23,w:"Sat",c:2,t:"Kepler Track",legs:["TA-LUX"],p:["Trailhead 5 minutes from town. 6 to 8 hours return."],at:"TA",night:"Te Anau Airbnb",st:"booked",g:"Drawn to Luxmore Hut, the usual turnaround."},
+ p:["Drive an hour to the Routeburn Shelter via Glenorchy and start walking.","We hike the whole track, 20.5 miles, to The Divide.","A driver takes the van and all our bags the long way round by road, about 4 hours, and leaves it at The Divide.","We get there roughly 12 hours later and drive ourselves about 1¼ hours to Te Anau."],at:"TA",night:"Te Anau Airbnb",nu:"https://www.airbnb.com/rooms/1640821091632401311",st:"booked",g:"Check-in is after 3 PM. Start time is my estimate."},
+{d:22,w:"Fri",c:2,t:"Milford Sound",legs:["TA-MS","MS-TA"],p:["About 2 hours each way, with lots of stops.","2 hour cruise."],at:"TA",night:"Te Anau Airbnb",nu:"https://www.airbnb.com/rooms/1640821091632401311",st:"booked"},
+{d:23,w:"Sat",c:2,t:"Kepler Track",legs:["TA-LUX"],p:["Trailhead 5 minutes from town. 6 to 8 hours return."],at:"TA",night:"Te Anau Airbnb",nu:"https://www.airbnb.com/rooms/1640821091632401311",st:"booked",g:"Drawn to Luxmore Hut, the usual turnaround."},
 {d:24,w:"Sun",c:3,t:"Earnslaw Burn",legs:["TA-QT","QT-GLEN","GLEN-EBT","EBT-EBC"],T:{"TA-QT":[0,2],"QT-GLEN":[5,5.75],"GLEN-EBT":[5.75,6.25],"EBT-EBC":[6.25,12]},hrs:12,p:["Leave Te Anau by about 7:15 AM. About 2 hours to Queenstown.","In Queenstown we split up. Two of us drop off the old cars, two pick up the new cars from Trekker Adventures, and two pick up the backpacking gear and buy food and stove gas.","The pair with the new cars picks everyone up. Leave Queenstown by about 12:15 PM.","About an hour to the trailhead on Lovers Leap Road, past Glenorchy. The last 20 minutes are gravel.","Start hiking by about 1:30 PM. 4 to 6 hours to camp at the forest edge, well before sunset (about 9:15 PM)."],hl:["Backpacking gear is booked ahead, so pickup should be quick.","Car drop-off location is still TBD.","The track is poorly marked, with river crossings, windfall and slips."],at:"EBC",night:"Tents at the Earnslaw Burn forest edge",st:"planned",g:"Everything we don't carry stays in the cars at the trailhead. No phone coverage. Trekker gives its Queenstown pickup address with the booking."},
 {d:25,w:"Mon",c:3,t:"Hike out, drive to Lake Hawea",legs:["EBC-EBT","EBT-GLEN","GLEN-QT","QT-WAN","WAN-KB"],T:{"EBC-EBT":[0,5],"EBT-GLEN":[5,5.5],"GLEN-QT":[5.5,6.25],"QT-WAN":[6.75,7.75],"WAN-KB":[7.75,8.25]},hrs:8.25,p:["Hike back down to the cars, 4 to 6 hours.","Back through Glenorchy to Queenstown, about an hour, to return the backpacking gear.","About 1¾ hours on to Kidds Bush via Wānaka."],at:"KB",night:"Kidds Bush Reserve Campsite",st:"planned"},
 {d:26,w:"Tue",c:3,t:"Lake Ohau",legs:["KB-TEM"],p:["Option: Isthmus Peak or Roys Peak at sunrise.","About 3 hours via Lindis Pass.","Quiet lakeside camp. Fly fishing on the Ahuriri River."],at:"TEM",night:"Temple Campsite",st:"planned"},
@@ -279,7 +272,7 @@ D.forEach((x,i)=>{
  sh+=`<section class="day${x.long?" long":""}" id="jan-${x.d}"><div class="in"><h3>${WD[x.w]}, Jan ${x.d}: ${esc(x.t)}</h3>${x.p.length>1?`<ul>${x.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:`<p>${esc(x.p[0])}</p>`}
  ${IM[x.d]?`<figure class="ph"><img src="img/${IM[x.d][0]}.jpg" alt="${esc(IM[x.d][1])}" loading="lazy"><figcaption>${esc(IM[x.d][1])} Photo: ${esc(IM[x.d][2])}, Wikimedia Commons.</figcaption></figure>`:""}
  ${(x.hl||[]).map(h=>`<div class="hl">${esc(h)}</div>`).join("")}
- <div class="tn">Tonight: ${esc(x.night)} <span>(${ST[x.st]})</span>${x.warn?`<div><span class="chip" role="note"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2A14 14 0 1030 16 14 14 0 0016 2zm-1.1 6h2.2v11h-2.2zM16 25a1.5 1.5 0 111.5-1.5A1.5 1.5 0 0116 25z"/></svg>${esc(x.warn)}</span></div>`:""}</div>${x.g?`<div class="gs">${esc(x.g)}</div>`:""}</div></section>`;
+ <div class="tn">Tonight: ${x.nu?`<a href="${x.nu}" target="_blank" rel="noopener">${esc(x.night)}</a>`:esc(x.night)} <span>(${ST[x.st]})</span>${x.warn?`<div><span class="chip" role="note"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2A14 14 0 1030 16 14 14 0 0016 2zm-1.1 6h2.2v11h-2.2zM16 25a1.5 1.5 0 111.5-1.5A1.5 1.5 0 0116 25z"/></svg>${esc(x.warn)}</span></div>`:""}</div>${x.g?`<div class="gs">${esc(x.g)}</div>`:""}</div></section>`;
  ph+=`<a href="#jan-${x.d}" data-i="${i}">Jan ${x.d}</a>`;});
 story.innerHTML=sh;spy.innerHTML=ph;
 const svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg";
