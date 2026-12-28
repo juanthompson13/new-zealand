@@ -185,7 +185,7 @@ figcaption{font-size:12px;line-height:16px;letter-spacing:.32px;color:var(--help
 <li>White Horse Hill was booked for the old dates, starting Jan 26. The new plan has us there Jan 27 and 28.</li>
 <li>Earnslaw Burn trailhead and camp pins are approximate, as are Kidds Bush and Temple. Kepler is drawn to Luxmore Hut.</li>
 <li>Routeburn timing on the map: bags arrive at The Divide about 4 hours after the drop-off, and we arrive about 12 hours after starting (Notion says 9 to 10 hours of hiking).</li>
-<li>Flight times are still TBD. Still to book: rental car and the luggage transfer (Greg).</li>
+<li>Still to book: rental car and the luggage transfer (Greg).</li>
 </ul>
 <p class="m">Built from the group's Notion plan and Google Maps route, Dec 9, 2026, updated Dec 28. Coastlines from Natural Earth.</p>
 </section>
@@ -198,6 +198,7 @@ const K=G.K,SC=100;
 const P=([la,lo])=>[((lo<0?lo+360:lo)-165.8)*K*SC,(-34-la)*SC];
 const S={
 CHI:{n:"Chicago",ll:[41.8781,-87.6298],lab:"l",base:1},
+YVR:{n:"Vancouver",ll:[49.1967,-123.1815],lab:"l",base:1},
 AKL:{n:"Auckland",ll:[-37.0082,174.785],lab:"r",base:1},
 QT:{n:"Queenstown",ll:[-45.0312,168.6626],base:1,lab:"b"},
 BL:{n:"Ben Lomond",ll:[-45.0105,168.6253],lab:"l"},
@@ -235,18 +236,18 @@ const R={
 "EBC-EBT":{p:["EBC",[-44.712,168.352],[-44.738,168.362],"EBT"],h:1},
 "EBT-GLEN":{p:["EBT",[-44.79,168.385],[-44.82,168.39],"GLEN"]},
 "GLEN-QT":{p:["GLEN",[-44.95,168.42],[-45.03,168.55],"QT"]},
-"CHI-AKL":{f:["CHI","AKL"]},"AKL-QT":{f:["AKL","QT"],s:.15},"CHC-AKL":{f:["CHC","AKL"],s:.15},"AKL-CHI":{f:["AKL","CHI"]}};
+"CHI-YVR":{f:["CHI","YVR"],s:.1},"YVR-AKL":{f:["YVR","AKL"]},"AKL-QT":{f:["AKL","QT"],s:.15},"CHC-AKL":{f:["CHC","AKL"],s:.15},"AKL-YVR":{f:["AKL","YVR"]},"YVR-CHI":{f:["YVR","CHI"],s:.1}};
 const CH=[
-{n:"Travel there",d:"Two long flights. Crossing the date line takes most of Sunday.",fr:["CHI","AKL","QT"],lb:["CHI","AKL","QT"]},
+{n:"Travel there",d:"Three flights via Vancouver. Crossing the date line takes most of Sunday.",fr:["CHI","YVR","AKL","QT"],lb:["CHI","YVR","AKL","QT"]},
 {n:"Queenstown",d:"Three nights in a Queenstown Airbnb, ending with the Routeburn Track.",fr:["QT","GLEN","RB","DIV","TA"],lb:["QT","BL","GLEN","RB","DIV","TA"]},
 {n:"Te Anau",d:"Three nights in a Te Anau Airbnb. Milford Sound and the Kepler Track.",fr:["TA","MS","LUX","DIV"],lb:["TA","MS","LUX","DIV"]},
 {n:"Car camping",d:"One night backpacking on the Earnslaw Burn, then four in rooftop tents from Lake Hawea to Aoraki/Mt Cook.",fr:["TA","MS","EBC","KB","WH",[-43.4,170.6]],lb:["TA","QT","GLEN","EBC","WAN","KB","TEM","WH"]},
 {n:"Christchurch",d:"Two nights in a Christchurch Airbnb.",fr:["WH","CHC"],lb:["WH","CHC"]},
-{n:"Travel home",d:"Christchurch to Auckland, then home the same calendar day.",fr:["CHC","AKL","CHI"],lb:["CHC","AKL","CHI"]}];
+{n:"Travel home",d:"Three flights, all on Jan 31 thanks to the date line.",fr:["CHC","AKL","YVR","CHI"],lb:["CHC","AKL","YVR","CHI"]}];
 const D=[
-{d:16,w:"Sat",c:0,t:"Fly out",legs:["CHI-AKL"],T:{"CHI-AKL":[0,1]},hrs:1,p:["Chicago to Auckland. Times TBD."],night:"On the plane",st:"planned"},
-{d:17,w:"Sun",c:0,t:"Over the Pacific",legs:[],p:["The date line takes most of today."],night:"On the plane",st:"guess",g:"Depends on the flight times."},
-{d:18,w:"Mon",c:0,t:"Land in Queenstown",legs:["AKL-QT"],p:["Domestic flight from Auckland, landing in the afternoon. Settle in."],at:"QT",night:"Queenstown Airbnb",st:"booked"},
+{d:16,w:"Sat",c:0,t:"Fly out",legs:["CHI-YVR"],p:["Chicago to Vancouver, 3:35 to 7:22 PM (Air Canada).","A few hours in Vancouver before the overnight flight."],at:"YVR",night:"Vancouver airport, then the plane",st:"booked"},
+{d:17,w:"Sun",c:0,t:"Over the Pacific",legs:["YVR-AKL"],p:["Vancouver to Auckland, leaving at 12:55 AM. About 14 hours.","We cross the date line, so most of today disappears."],night:"On the plane",st:"booked"},
+{d:18,w:"Mon",c:0,t:"Land in Queenstown",legs:["AKL-QT"],p:["Land in Auckland at 11:00 AM.","Auckland to Queenstown, 3:00 to 4:50 PM (Jetstar).","Settle in."],at:"QT",night:"Queenstown Airbnb",st:"booked"},
 {d:19,w:"Tue",c:1,t:"Ben Lomond",legs:["QT-BL"],p:["Summit hike straight from town, 6 to 8 hours."],at:"QT",night:"Queenstown Airbnb",st:"booked"},
 {d:20,w:"Wed",c:1,t:"Free day",legs:[],p:["Free day in Queenstown.","Pick up the rental van."],at:"QT",night:"Queenstown Airbnb",st:"booked"},
 {d:21,w:"Thu",c:1,t:"Routeburn Track",legs:["QT-GLEN","GLEN-RB","RB-DIV","DIV-TA"],extra:["BAG"],T:{"QT-GLEN":[0,.6],"GLEN-RB":[.6,1],"RB-DIV":[1,13],"BAG":[1,5],"DIV-TA":[13,14]},hrs:14,long:1,rb:1,
@@ -260,7 +261,7 @@ const D=[
 {d:28,w:"Thu",c:3,t:"Aoraki / Mt Cook",legs:[],p:["A full day at Mt Cook, no driving.","Hooker Valley Track (3 mi) or Mueller Hut (6 mi, steep)."],at:"WH",night:"White Horse Hill Campground",st:"planned"},
 {d:29,w:"Fri",c:4,t:"Into Christchurch",legs:["WH-CHC"],p:["About 4 hours via Tekapo and Geraldine. Return the rentals."],at:"CHC",night:"Christchurch Airbnb",st:"booked"},
 {d:30,w:"Sat",c:4,t:"Christchurch",legs:[],p:["Relax and explore the city."],at:"CHC",night:"Christchurch Airbnb",st:"booked"},
-{d:31,w:"Sun",c:5,t:"Fly home",legs:["CHC-AKL","AKL-CHI"],T:{"CHC-AKL":[0,.2],"AKL-CHI":[.2,1]},hrs:1,p:["Christchurch to Auckland to Chicago. Times TBD."],night:"Home",st:"planned"}];
+{d:31,w:"Sun",c:5,t:"Fly home",legs:["CHC-AKL","AKL-YVR","YVR-CHI"],T:{"CHC-AKL":[0,1.5],"AKL-YVR":[4,17],"YVR-CHI":[19.5,23.5]},hrs:23.5,p:["Christchurch to Auckland, 10:10 to 11:35 AM (Air New Zealand).","Auckland to Vancouver at 2:00 PM, landing at 7:05 AM the same day after crossing the date line.","Vancouver to Chicago, 9:20 AM to 2:32 PM."],night:"Home",st:"booked"}];
 const IM={"19": ["queenstown", "Queenstown and Lake Wakatipu from Bob's Peak, partway up the Ben Lomond track, with the Remarkables behind.", "Bernard Spragg, CC0"], "21": ["harris", "Harris Saddle, the high point of the Routeburn Track.", "Ilya Grigorik, CC BY-SA 3.0"], "22": ["milford", "Mitre Peak rising straight out of Milford Sound.", "Marian Predescu, CC0"], "23": ["kepler", "Kea on the Kepler ridge above Luxmore Hut, over Lake Te Anau's South Fiord.", "Robert Bicknell, CC BY-SA 4.0"], "26": ["roys", "Sunrise over Lake W\u0101naka from Roys Peak.", "Jingwei Ke, CC0"], "27": ["mackenzie", "The Southern Alps across the Mackenzie Basin, on the drive from Lake Ohau to Mt Cook.", "lumoplank, CC0"], "28": ["hooker", "The Hooker Valley Track heading toward Aoraki/Mt Cook.", "Charlie Mitchell, CC BY-SA 4.0"]};
 const WD={Sat:"Saturday",Sun:"Sunday",Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"};
 const ST={booked:"booked",planned:"planned",guess:"guess"};
