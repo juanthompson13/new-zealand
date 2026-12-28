@@ -78,6 +78,8 @@ figcaption{font-size:12px;line-height:16px;letter-spacing:.32px;color:var(--help
 .day li{margin:4px 0}
 .tn{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;line-height:20px;letter-spacing:.16px}
 .tn span{color:var(--mut)}
+.hl{border-left:3px solid var(--red);padding:8px 12px;margin-top:12px;font-size:14px;line-height:20px;font-weight:600;background:#f4f4f4}
+.hl+.hl{margin-top:4px}
 .gs{color:var(--help);font-size:12px;line-height:16px;letter-spacing:.32px;margin-top:8px}
 .long{padding-bottom:100vh}
 .long .in{position:sticky;top:32px}
@@ -178,14 +180,14 @@ figcaption{font-size:12px;line-height:16px;letter-spacing:.32px;color:var(--help
 <section class="after">
 <h2>Open questions</h2>
 <ul>
-<li>The Google route stops in Glenorchy between Te Anau and Kidds Bush. Notion doesn't, and Glenorchy is already part of the Routeburn day. Mistake or side trip?</li>
-<li>Peel Forest (Jan 28) is in Notion but not in the Google route, and no campsite is named.</li>
-<li>Notion mentions two nights at White Horse Hill. The map keeps one so Waihi Gorge still fits on Jan 27.</li>
-<li>Kidds Bush, Temple and Waihi Gorge pins are approximate. Kepler is drawn to Luxmore Hut.</li>
+<li>Jan 24: where do we drop off the old cars? Still TBD.</li>
+<li>Jan 24: Trekker Adventures doesn't publish its Queenstown address, so the pickup pin sits on Queenstown until the booking confirms it.</li>
+<li>White Horse Hill was booked for the old dates, starting Jan 26. The new plan has us there Jan 27 and 28.</li>
+<li>Earnslaw Burn trailhead and camp pins are approximate, as are Kidds Bush and Temple. Kepler is drawn to Luxmore Hut.</li>
 <li>Routeburn timing on the map: bags arrive at The Divide about 4 hours after the drop-off, and we arrive about 12 hours after starting (Notion says 9 to 10 hours of hiking).</li>
 <li>Flight times are still TBD. Still to book: rental car and the luggage transfer (Greg).</li>
 </ul>
-<p class="m">Built from the group's Notion plan and Google Maps route, Dec 9, 2026. Coastlines from Natural Earth.</p>
+<p class="m">Built from the group's Notion plan and Google Maps route, Dec 9, 2026, updated Dec 28. Coastlines from Natural Earth.</p>
 </section>
 
 <script src="relief.js"></script>
@@ -209,8 +211,8 @@ WAN:{n:"Wānaka",ll:[-44.6996,169.1321],lab:"l"},
 KB:{n:"Kidds Bush",ll:[-44.4167,169.2667],base:1,lab:"l"},
 TEM:{n:"Temple Campsite",ll:[-44.10,169.84],base:1,lab:"l"},
 WH:{n:"White Horse Hill",ll:[-43.7192561,170.0934179],base:1,lab:"t"},
-WG:{n:"Waihi Gorge",ll:[-43.99,171.13],base:1,lab:"b"},
-PF:{n:"Peel Forest",ll:[-43.89,171.256],base:1,lab:"t"},
+EBT:{n:"Earnslaw Burn trailhead",ll:[-44.757,168.372],lab:"r"},
+EBC:{n:"Earnslaw Burn camp",ll:[-44.688,168.345],base:1,lab:"l"},
 CHC:{n:"Christchurch",ll:[-43.5321,172.6362],base:1,lab:"b"}};
 const R={
 "QT-BL":{p:["QT","BL","QT"],h:1},
@@ -227,16 +229,19 @@ const R={
 "WAN-KB":{p:["WAN",[-44.62,169.2],[-44.52,169.25],"KB"]},
 "KB-TEM":{p:["KB",[-44.52,169.25],[-44.62,169.27],[-44.58,169.65],[-44.49,169.97],[-44.26,170.1],[-44.23,169.9],[-44.17,169.86],"TEM"]},
 "TEM-WH":{p:["TEM",[-44.17,169.86],[-44.23,169.9],[-44.26,170.1],[-44.12,170.15],[-43.91,170.12],"WH"]},
-"WH-WG":{p:["WH",[-43.91,170.12],[-44.12,170.15],[-44.02,170.47],[-44.1,170.83],[-44.03,171.0],"WG"]},
-"WG-PF":{p:["WG",[-43.95,171.2],"PF"]},
-"PF-CHC":{p:["PF",[-43.82,171.4],[-43.75,172.02],[-43.62,172.37],"CHC"]},
+"WH-CHC":{p:["WH",[-43.91,170.12],[-44.12,170.15],[-44.02,170.47],[-44.1,170.83],[-44.09,171.24],[-43.9,171.75],[-43.75,172.02],[-43.62,172.37],"CHC"]},
+"GLEN-EBT":{p:["GLEN",[-44.82,168.39],[-44.79,168.385],"EBT"]},
+"EBT-EBC":{p:["EBT",[-44.738,168.362],[-44.712,168.352],"EBC"],h:1},
+"EBC-EBT":{p:["EBC",[-44.712,168.352],[-44.738,168.362],"EBT"],h:1},
+"EBT-GLEN":{p:["EBT",[-44.79,168.385],[-44.82,168.39],"GLEN"]},
+"GLEN-QT":{p:["GLEN",[-44.95,168.42],[-45.03,168.55],"QT"]},
 "CHI-AKL":{f:["CHI","AKL"]},"AKL-QT":{f:["AKL","QT"],s:.15},"CHC-AKL":{f:["CHC","AKL"],s:.15},"AKL-CHI":{f:["AKL","CHI"]}};
 const CH=[
 {n:"Travel there",d:"Two long flights. Crossing the date line takes most of Sunday.",fr:["CHI","AKL","QT"],lb:["CHI","AKL","QT"]},
 {n:"Queenstown",d:"Three nights in a Queenstown Airbnb, ending with the Routeburn Track.",fr:["QT","GLEN","RB","DIV","TA"],lb:["QT","BL","GLEN","RB","DIV","TA"]},
 {n:"Te Anau",d:"Three nights in a Te Anau Airbnb. Milford Sound and the Kepler Track.",fr:["TA","MS","LUX","DIV"],lb:["TA","MS","LUX","DIV"]},
-{n:"Car camping",d:"Five nights in rooftop tents, from Lake Hawea up past Aoraki/Mt Cook to the Canterbury foothills.",fr:["TA","MS","QT","KB","WH","CHC"],lb:["TA","QT","WAN","KB","TEM","WH","WG","PF","CHC"]},
-{n:"Christchurch",d:"Two nights in a Christchurch Airbnb.",fr:["PF","CHC"],lb:["PF","CHC"]},
+{n:"Car camping",d:"One night backpacking on the Earnslaw Burn, then four in rooftop tents from Lake Hawea to Aoraki/Mt Cook.",fr:["TA","MS","EBC","KB","WH",[-43.4,170.6]],lb:["TA","QT","GLEN","EBC","WAN","KB","TEM","WH"]},
+{n:"Christchurch",d:"Two nights in a Christchurch Airbnb.",fr:["WH","CHC"],lb:["WH","CHC"]},
 {n:"Travel home",d:"Christchurch to Auckland, then home the same calendar day.",fr:["CHC","AKL","CHI"],lb:["CHC","AKL","CHI"]}];
 const D=[
 {d:16,w:"Sat",c:0,t:"Fly out",legs:["CHI-AKL"],T:{"CHI-AKL":[0,1]},hrs:1,p:["Chicago to Auckland. Times TBD."],night:"On the plane",st:"planned"},
@@ -248,15 +253,15 @@ const D=[
  p:["Drive an hour to the Routeburn Shelter via Glenorchy and start walking.","We hike the whole track, 20.5 miles, to The Divide.","A driver takes the van and all our bags the long way round by road, about 4 hours, and leaves it at The Divide.","We get there roughly 12 hours later and drive on to Te Anau."],at:"TA",night:"Te Anau Airbnb",st:"planned",g:"Start time and the drive to Te Anau are my estimates."},
 {d:22,w:"Fri",c:2,t:"Milford Sound",legs:["TA-MS","MS-TA"],p:["About 2 hours each way, with lots of stops.","2 hour cruise."],at:"TA",night:"Te Anau Airbnb",st:"planned"},
 {d:23,w:"Sat",c:2,t:"Kepler Track",legs:["TA-LUX"],p:["Trailhead 5 minutes from town. 6 to 8 hours return."],at:"TA",night:"Te Anau Airbnb",st:"planned",g:"Drawn to Luxmore Hut, the usual turnaround."},
-{d:24,w:"Sun",c:3,t:"Swap cars, drive to Lake Hawea",legs:["TA-QT","QT-WAN","WAN-KB"],p:["Back to Queenstown to swap the van for a smaller rental and a Hilux with rooftop tents.","About 2.5 hours on to Kidds Bush.","Option: Roys Peak or Isthmus Peak at sunrise or sunset."],at:"KB",night:"Kidds Bush Reserve Campsite",st:"planned"},
-{d:25,w:"Mon",c:3,t:"Lake Ohau",legs:["KB-TEM"],p:["About 3 hours via Lindis Pass.","Quiet lakeside camp. Fly fishing on the Ahuriri River."],at:"TEM",night:"Temple Campsite",st:"planned"},
-{d:26,w:"Tue",c:3,t:"Aoraki / Mt Cook",legs:["TEM-WH"],p:["About 2 hours.","Hooker Valley Track (3 mi) or Mueller Hut (6 mi, steep).","Old Mountaineers Cafe. Showers at the village shelter."],at:"WH",night:"White Horse Hill Campground",st:"booked"},
-{d:27,w:"Wed",c:3,t:"Waihi Gorge",legs:["WH-WG"],p:["About 3 hours via Tekapo and Fairlie."],at:"WG",night:"Waihi Gorge",st:"guess",g:"Shifts if we take a second night at White Horse Hill."},
-{d:28,w:"Thu",c:3,t:"Peel Forest",legs:["WG-PF"],p:["About 30 minutes. Nothing planned yet."],at:"PF",night:"Peel Forest",st:"guess",g:"Not on the Google route; no campsite named."},
-{d:29,w:"Fri",c:4,t:"Into Christchurch",legs:["PF-CHC"],p:["About 2 hours. Return the rentals."],at:"CHC",night:"Christchurch Airbnb",st:"booked"},
+{d:24,w:"Sun",c:3,t:"Earnslaw Burn",legs:["TA-QT","QT-GLEN","GLEN-EBT","EBT-EBC"],T:{"TA-QT":[0,2],"QT-GLEN":[5,5.75],"GLEN-EBT":[5.75,6.25],"EBT-EBC":[6.25,12]},hrs:12,p:["Leave Te Anau by about 7:15 AM. About 2 hours to Queenstown.","In Queenstown we split up. Two of us drop off the old cars, two pick up the new cars from Trekker Adventures, and two pick up the backpacking gear and buy food and stove gas.","The pair with the new cars picks everyone up. Leave Queenstown by about 12:15 PM.","About an hour to the trailhead on Lovers Leap Road, past Glenorchy. The last 20 minutes are gravel.","Start hiking by about 1:30 PM. 4 to 6 hours to camp at the forest edge, well before sunset (about 9:15 PM)."],hl:["Backpacking gear is booked ahead, so pickup should be quick.","Car drop-off location is still TBD.","The track is poorly marked, with river crossings, windfall and slips."],at:"EBC",night:"Tents at the Earnslaw Burn forest edge",st:"planned",g:"Everything we don't carry stays in the cars at the trailhead. No phone coverage. Trekker gives its Queenstown pickup address with the booking."},
+{d:25,w:"Mon",c:3,t:"Hike out, drive to Lake Hawea",legs:["EBC-EBT","EBT-GLEN","GLEN-QT","QT-WAN","WAN-KB"],T:{"EBC-EBT":[0,5],"EBT-GLEN":[5,5.5],"GLEN-QT":[5.5,6.25],"QT-WAN":[6.75,7.75],"WAN-KB":[7.75,8.25]},hrs:8.25,p:["Hike back down to the cars, 4 to 6 hours.","Back through Glenorchy to Queenstown, about an hour, to return the backpacking gear.","About 1¾ hours on to Kidds Bush via Wānaka."],at:"KB",night:"Kidds Bush Reserve Campsite",st:"planned"},
+{d:26,w:"Tue",c:3,t:"Lake Ohau",legs:["KB-TEM"],p:["Option: Isthmus Peak or Roys Peak at sunrise.","About 3 hours via Lindis Pass.","Quiet lakeside camp. Fly fishing on the Ahuriri River."],at:"TEM",night:"Temple Campsite",st:"planned"},
+{d:27,w:"Wed",c:3,t:"Aoraki / Mt Cook",legs:["TEM-WH"],p:["About 2 hours across the Mackenzie high country.","Old Mountaineers Cafe. Showers at the village shelter."],at:"WH",night:"White Horse Hill Campground",st:"planned",g:"Our booking was made for the old dates, starting Jan 26. Check it covers Jan 27 and 28."},
+{d:28,w:"Thu",c:3,t:"Aoraki / Mt Cook",legs:[],p:["A full day at Mt Cook, no driving.","Hooker Valley Track (3 mi) or Mueller Hut (6 mi, steep)."],at:"WH",night:"White Horse Hill Campground",st:"planned"},
+{d:29,w:"Fri",c:4,t:"Into Christchurch",legs:["WH-CHC"],p:["About 4 hours via Tekapo and Geraldine. Return the rentals."],at:"CHC",night:"Christchurch Airbnb",st:"booked"},
 {d:30,w:"Sat",c:4,t:"Christchurch",legs:[],p:["Relax and explore the city."],at:"CHC",night:"Christchurch Airbnb",st:"booked"},
 {d:31,w:"Sun",c:5,t:"Fly home",legs:["CHC-AKL","AKL-CHI"],T:{"CHC-AKL":[0,.2],"AKL-CHI":[.2,1]},hrs:1,p:["Christchurch to Auckland to Chicago. Times TBD."],night:"Home",st:"planned"}];
-const IM={"19": ["queenstown", "Queenstown and Lake Wakatipu from Bob's Peak, partway up the Ben Lomond track, with the Remarkables behind.", "Bernard Spragg, CC0"], "21": ["harris", "Harris Saddle, the high point of the Routeburn Track.", "Ilya Grigorik, CC BY-SA 3.0"], "22": ["milford", "Mitre Peak rising straight out of Milford Sound.", "Marian Predescu, CC0"], "23": ["kepler", "Kea on the Kepler ridge above Luxmore Hut, over Lake Te Anau's South Fiord.", "Robert Bicknell, CC BY-SA 4.0"], "24": ["roys", "Sunrise over Lake W\u0101naka from Roys Peak.", "Jingwei Ke, CC0"], "25": ["mackenzie", "The Southern Alps across the Mackenzie Basin, the high country around Lake Ohau.", "lumoplank, CC0"], "26": ["hooker", "The Hooker Valley Track heading toward Aoraki/Mt Cook.", "Charlie Mitchell, CC BY-SA 4.0"]};
+const IM={"19": ["queenstown", "Queenstown and Lake Wakatipu from Bob's Peak, partway up the Ben Lomond track, with the Remarkables behind.", "Bernard Spragg, CC0"], "21": ["harris", "Harris Saddle, the high point of the Routeburn Track.", "Ilya Grigorik, CC BY-SA 3.0"], "22": ["milford", "Mitre Peak rising straight out of Milford Sound.", "Marian Predescu, CC0"], "23": ["kepler", "Kea on the Kepler ridge above Luxmore Hut, over Lake Te Anau's South Fiord.", "Robert Bicknell, CC BY-SA 4.0"], "26": ["roys", "Sunrise over Lake W\u0101naka from Roys Peak.", "Jingwei Ke, CC0"], "27": ["mackenzie", "The Southern Alps across the Mackenzie Basin, on the drive from Lake Ohau to Mt Cook.", "lumoplank, CC0"], "28": ["hooker", "The Hooker Valley Track heading toward Aoraki/Mt Cook.", "Charlie Mitchell, CC BY-SA 4.0"]};
 const WD={Sat:"Saturday",Sun:"Sunday",Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"};
 const ST={booked:"booked",planned:"planned",guess:"guess"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -270,6 +275,7 @@ D.forEach((x,i)=>{
  if(x.c!==lc){lc=x.c;const c=CH[x.c];sh+=`<div class="chunk"><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p></div>`;ph+=`<p>${esc(c.n)}</p>`}
  sh+=`<section class="day${x.long?" long":""}" id="jan-${x.d}"><div class="in"><h3>${WD[x.w]}, Jan ${x.d}: ${esc(x.t)}</h3>${x.p.length>1?`<ul>${x.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:`<p>${esc(x.p[0])}</p>`}
  ${IM[x.d]?`<figure class="ph"><img src="img/${IM[x.d][0]}.jpg" alt="${esc(IM[x.d][1])}" loading="lazy"><figcaption>${esc(IM[x.d][1])} Photo: ${esc(IM[x.d][2])}, Wikimedia Commons.</figcaption></figure>`:""}
+ ${(x.hl||[]).map(h=>`<div class="hl">${esc(h)}</div>`).join("")}
  <div class="tn">Tonight: ${esc(x.night)} <span>(${ST[x.st]})</span></div>${x.g?`<div class="gs">${esc(x.g)}</div>`:""}</div></section>`;
  ph+=`<a href="#jan-${x.d}" data-i="${i}">Jan ${x.d}</a>`;});
 story.innerHTML=sh;spy.innerHTML=ph;
