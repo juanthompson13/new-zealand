@@ -218,10 +218,10 @@ EBC:{n:"Earnslaw Burn camp",ll:[-44.688,168.345],base:1,lab:"l"},
 CHC:{n:"Christchurch",ll:[-43.5321,172.6362],base:1,lab:"b"}};
 const R={
 "QT-BL":{p:["QT","BL","QT"],h:1},
-"QT-GLEN":{p:["QT",[-45.03,168.55],[-44.95,168.42],"GLEN"]},
-"GLEN-RB":{p:["GLEN",[-44.78,168.33],"RB"]},
+"QT-GLEN":{p:["QT",[-45.042,168.625],[-45.055,168.575],[-45.068,168.52],[-45.03,168.47],[-44.98,168.445],[-44.92,168.425],"GLEN"]},
+"GLEN-RB":{p:["GLEN",[-44.815,168.385],[-44.785,168.37],[-44.765,168.345],[-44.748,168.31],[-44.732,168.29],"RB"]},
 "RB-DIV":{p:["RB",[-44.745,168.235],[-44.76,168.19],[-44.80,168.15],"DIV"],h:1},
-"BAG":{p:["RB",[-44.78,168.33],"GLEN",[-44.95,168.42],[-45.03,168.55],"QT",[-45.10,168.73],[-45.33,168.72],[-45.55,168.55],[-45.67,168.24],[-45.53,167.98],"TA",[-45.19,167.83],[-44.99,167.95],"DIV"],bag:1},
+"BAG":{p:["RB",[-44.732,168.29],[-44.748,168.31],[-44.765,168.345],[-44.785,168.37],[-44.815,168.385],"GLEN",[-44.92,168.425],[-44.98,168.445],[-45.03,168.47],[-45.068,168.52],[-45.055,168.575],[-45.042,168.625],"QT",[-45.10,168.73],[-45.33,168.72],[-45.55,168.55],[-45.67,168.24],[-45.53,167.98],"TA",[-45.19,167.83],[-44.99,167.95],"DIV"],bag:1},
 "DIV-TA":{p:["DIV",[-44.99,167.95],[-45.19,167.83],"TA"]},
 "DIV-MS":{p:["DIV",[-44.72,168.02],"MS"]},
 "TA-MS":{p:["TA",[-45.19,167.83],[-44.99,167.95],"DIV",[-44.72,168.02],"MS"]},
@@ -237,7 +237,7 @@ const R={
 "EBT-EBC":{p:["EBT",[-44.738,168.362],[-44.712,168.352],"EBC"],h:1},
 "EBC-EBT":{p:["EBC",[-44.712,168.352],[-44.738,168.362],"EBT"],h:1},
 "EBT-GLEN":{p:["EBT",[-44.79,168.385],[-44.82,168.39],"GLEN"]},
-"GLEN-QT":{p:["GLEN",[-44.95,168.42],[-45.03,168.55],"QT"]},
+"GLEN-QT":{p:["GLEN",[-44.92,168.425],[-44.98,168.445],[-45.03,168.47],[-45.068,168.52],[-45.055,168.575],[-45.042,168.625],"QT"]},
 "CHI-YVR":{f:["CHI","YVR"],s:.1},"YVR-AKL":{f:["YVR","AKL"]},"AKL-QT":{f:["AKL","QT"],s:.15},"CHC-AKL":{f:["CHC","AKL"],s:.15},"AKL-YVR":{f:["AKL","YVR"]},"YVR-CHI":{f:["YVR","CHI"],s:.1}};
 const CH=[
 {n:"Travel there",d:"Three flights via Vancouver. Crossing the date line takes most of Sunday.",fr:["CHI","YVR","AKL","QT"],lb:["CHI","YVR","AKL","QT"]},
@@ -346,7 +346,7 @@ const cap=document.getElementById("cap");
 const clock=h=>{const m=Math.floor(7+h)*60,hh=Math.floor(m/60),mm=m%60;return `${hh>12?hh-12:hh}:${String(mm).padStart(2,"0")} ${hh>=12?"pm":"am"}`};
 function drawRoute(){const x=D[cur]||D[0];let hp=null,bp=null,usLast=null;const seen=new Set();
  SEQ.forEach(q=>{let f=q.i<cur?1:q.i>cur?0:Math.max(0,Math.min(1,(prog-q.a)/(q.b-q.a)));
-  q.mp.setAttribute("stroke-dasharray",`${q.len*f} ${q.len+10}`);if(!q.bag&&f>0)q.stops.forEach(([v,s])=>{if(s<=f+1e-6)seen.add(v)});
+  q.mp.setAttribute("stroke-dasharray",`${q.len*f} ${q.len+10}`);q.mp.style.visibility=f>0?"":"hidden";if(!q.bag&&f>0)q.stops.forEach(([v,s])=>{if(s<=f+1e-6)seen.add(v)});
   if(q.i===cur){const p=q.mp.getPointAtLength(f*q.len);if(q.bag){if(prog>=q.a)bp=p}else if(prog>=q.a||!usLast){usLast=p}}});
  hp=usLast;
  if(!x.legs.length||!hp){const prev=[...D.slice(0,cur+1)].reverse().find(z=>z.at);const [a,b]=pt(prev?prev.at:"AKL");hp={x:a,y:b}}
